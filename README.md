@@ -17,7 +17,7 @@ Image B → Preprocess → MobileNetV2 (remove top layer) → Embedding B ─┘
 1. **Preprocessing** — Resize to 256px, center-crop to 224x224, normalize using ImageNet statistics
 2. **Feature Extraction** — Pass each image through MobileNetV2 (pretrained on ImageNet) with the classification head removed. This outputs a **1280-dimensional embedding vector** that encodes visual features (fur texture, ear shape, body structure, color patterns)
 3. **Comparison** — Compute cosine similarity between the two embedding vectors (score between 0 and 1)
-4. **Decision** — If similarity >= 0.85 → "Same Breed", otherwise → "Different Breed"
+4. **Decision** — If similarity >= 0.75 → "Same Breed", otherwise → "Different Breed"
 5. **Breed Prediction (Bonus)** — Compare each image's embedding against precomputed average embeddings per breed from the dataset to identify the top-3 most likely breed names
 
 ### Why this approach over alternatives?
